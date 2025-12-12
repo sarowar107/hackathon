@@ -512,19 +512,19 @@ function DownloadJobs({ jobs, onInitiate, onClear }) {
                 <div
                   key={job.id}
                   className={`job-card rounded-lg border p-3 transition-all ${
-                    job.status === 'completed' || job.status === 'ready' ? 'border-green-500/30 bg-green-500/5' :
-                    job.status === 'failed' ? 'border-red-500/30 bg-red-500/5' :
+                    job.status === 'completed' || job.status === 'ready' ? 'border-green-500/30 bg-green-500/5 success-bounce' :
+                    job.status === 'failed' ? 'border-red-500/30 bg-red-500/5 error-shake' :
                     'border-border bg-muted/30'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       {job.status === 'pending' || job.status === 'checking' || job.status === 'downloading' || job.status === 'queued' || job.status === 'processing' ? (
-                        <Loader2 className="h-4 w-4 text-blue-500 animate-spin flex-shrink-0" />
+                        <Loader2 className="h-5 w-5 text-blue-500 animate-spin flex-shrink-0" />
                       ) : job.status === 'completed' || job.status === 'ready' ? (
-                        <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                        <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0 animate-float" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-red-500 flex-shrink-0" />
+                        <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
                       )}
                       <div className="min-w-0">
                         <p className="text-sm font-medium">
@@ -775,7 +775,7 @@ function PerformanceMetrics({ metrics }) {
       <div className="card-header">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium flex items-center gap-2">
-            <Gauge className="h-4 w-4" />
+            <Gauge className="h-5 w-5 text-blue-500 animate-float" />
             Performance Metrics
           </h3>
           {metrics.totalRequests > 0 && (
@@ -791,17 +791,17 @@ function PerformanceMetrics({ metrics }) {
         {metrics.totalRequests > 0 && (
           <div className="mb-4">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs text-muted-foreground">Success Rate</span>
-              <span className={`text-xs font-medium ${getSuccessRateColor()}`}>{successRate}%</span>
+              <span className="text-xs text-muted-foreground font-medium">Success Rate</span>
+              <span className={`text-xs font-bold ${getSuccessRateColor()}`}>{successRate}%</span>
             </div>
             <div className="progress-bar">
-              <div 
+              <div
                 className="progress-bar-fill"
-                style={{ 
+                style={{
                   width: `${successRate}%`,
-                  background: parseFloat(successRate) >= 95 
-                    ? 'linear-gradient(90deg, #10b981, #34d399)' 
-                    : parseFloat(successRate) >= 80 
+                  background: parseFloat(successRate) >= 95
+                    ? 'linear-gradient(90deg, #10b981, #34d399)'
+                    : parseFloat(successRate) >= 80
                     ? 'linear-gradient(90deg, #f59e0b, #fbbf24)'
                     : 'linear-gradient(90deg, #ef4444, #f87171)'
                 }}
@@ -810,13 +810,13 @@ function PerformanceMetrics({ metrics }) {
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 stagger-fade-in">
           <div className="metric-card">
             <div className="flex items-center gap-2 mb-1">
               <Zap className="h-4 w-4 text-blue-500" />
               <p className="text-xs text-muted-foreground">Total</p>
             </div>
-            <p className="text-2xl font-bold">{metrics.totalRequests}</p>
+            <p className="text-2xl font-bold number-animate">{metrics.totalRequests}</p>
           </div>
 
           <div className="metric-card">
@@ -824,7 +824,7 @@ function PerformanceMetrics({ metrics }) {
               <CheckCircle className="h-4 w-4 text-green-500" />
               <p className="text-xs text-muted-foreground">Success</p>
             </div>
-            <p className="text-2xl font-bold text-green-500">{metrics.successfulRequests}</p>
+            <p className="text-2xl font-bold text-green-500 number-animate">{metrics.successfulRequests}</p>
           </div>
 
           <div className="metric-card">
@@ -832,15 +832,15 @@ function PerformanceMetrics({ metrics }) {
               <XCircle className="h-4 w-4 text-red-500" />
               <p className="text-xs text-muted-foreground">Failed</p>
             </div>
-            <p className="text-2xl font-bold text-red-500">{metrics.failedRequests}</p>
+            <p className="text-2xl font-bold text-red-500 number-animate">{metrics.failedRequests}</p>
           </div>
 
           <div className="metric-card">
             <div className="flex items-center gap-2 mb-1">
-              <Clock className="h-4 w-4 text-purple-500" />
+              <Clock className="h-4 w-4 text-blue-500" />
               <p className="text-xs text-muted-foreground">Avg Time</p>
             </div>
-            <p className={`text-2xl font-bold ${getResponseTimeColor()}`}>
+            <p className={`text-2xl font-bold ${getResponseTimeColor()} number-animate`}>
               {metrics.averageResponseTime.toFixed(0)}<span className="text-sm">ms</span>
             </p>
           </div>
@@ -1195,7 +1195,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <div className={`min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300`}>
+      <div className={`min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300`} style={{ position: 'relative', zIndex: 1 }}>
         {/* Toast Notifications */}
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
@@ -1203,19 +1203,19 @@ function App() {
         <KeyboardShortcutsModal isOpen={showShortcuts} onClose={() => setShowShortcuts(false)} />
 
         {/* Header */}
-        <header className="sticky top-0 z-50 glass border-b">
+        <header className="sticky top-0 z-50 glass border-b shadow-lg">
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <Activity className="h-8 w-8 text-primary animate-pulse-slow" />
-                  <span className="absolute -top-1 -right-1 h-3 w-3 bg-green-500 rounded-full border-2 border-white dark:border-gray-900" />
+                  <Activity className="h-8 w-8 text-blue-500 animate-float" />
+                  <span className="absolute -top-1 -right-1 h-3 w-3 bg-green-500 rounded-full border-2 border-white dark:border-gray-900 animate-pulse" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
                     Delineate Dashboard
                   </h1>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground font-medium">
                     Hackathon 2025 - Observability Demo
                   </p>
                 </div>
